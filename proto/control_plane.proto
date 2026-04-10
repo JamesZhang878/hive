@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package hive;
+
+service Lifecycle {
+    rpc RegisterNode (RegRequest) returns (RegResult) {}
+    rpc SendHeartbeat (Heartbeat) returns (HeartbeatAck) {}
+}
+
+message RegRequest {
+    Node node_to_register = 1;
+}
+
+message Node {
+    int32 id = 1;
+    int32 cpu = 2;
+    int32 gpu = 3;
+    int32 memory = 4;
+    repeated int32 adjacent_node_ids = 5;
+}
+
+message RegResult {
+    bool node_registered = 1;
+}
+
+message Heartbeat {
+    int32 node_id = 1;
+}
+
+message HeartbeatAck {
+    bool heartbeat_received = 1;
+}
+
+service SliceOperations {
+    rpc RequestSlice (SliceRequest) returns (SliceAllocated) {}
+    rpc ReleaseSlice (SliceId) returns (SliceReleaseResponse) {}
+}
+
+message SliceRequest {
+    int32 cpu = 1;
+    int32 gpu = 2;
+    int32 memory = 3;
+}
+
+message SliceAllocated {
+    bool was_slice_allocated = 1;
+    int32 slice_id = 2;
+    int32 cpu = 3;
+    int32 gpu = 4;
+    int32 memory = 5;
+    repeated int32 allocated_node_ids = 6;
+}
+
+message SliceId {
+    int32 slice_id = 1;
+}
+
+message SliceReleaseResponse {
+    bool was_slice_released = 1;
+}
