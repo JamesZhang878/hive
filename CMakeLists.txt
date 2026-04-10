@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(Hive)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_PREFIX_PATH "/usr/local/opt/grpc;/usr/local/opt/abseil;/usr/local/opt/protobuf")
 
 include(cmake/common.cmake)
@@ -39,18 +40,30 @@ target_link_libraries(hive_grpc_proto
 
 target_include_directories(hive_grpc_proto PUBLIC ${CMAKE_CURRENT_BINARY_DIR})
 
-# Targets agent controller
-foreach(_target
-   agent controller )
-  add_executable(${_target} "src/${_target}/main.cc")
-  target_link_libraries(${_target}
-    hive_grpc_proto
-    absl::check
-    absl::flags
-    absl::flags_parse
-    absl::log
-    absl::log_initialize
-    ${_REFLECTION}
-    ${_GRPC_GRPCPP}
-    ${_PROTOBUF_LIBPROTOBUF})
-endforeach()
+# Agent
+add_executable(agent "src/agent/main.cc")
+target_link_libraries(agent
+  hive_grpc_proto
+  absl::check
+  absl::flags
+  absl::flags_parse
+  absl::log
+  absl::log_initialize
+  ${_REFLECTION}
+  ${_GRPC_GRPCPP}
+  ${_PROTOBUF_LIBPROTOBUF})
+
+# Controller
+add_executable(controller
+  "src/controller/main.cc"
+  "src/controller/controller_service.cc")
+target_link_libraries(controller
+  hive_grpc_proto
+  absl::check
+  absl::flags
+  absl::flags_parse
+  absl::log
+  absl::log_initialize
+  ${_REFLECTION}
+  ${_GRPC_GRPCPP}
+  ${_PROTOBUF_LIBPROTOBUF})
