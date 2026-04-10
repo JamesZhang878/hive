@@ -5,6 +5,8 @@
 #include "absl/log/initialize.h"
 #include "absl/strings/str_format.h"
 
+ABSL_FLAG(uint16_t, port, 50051, "Server port for the service");
+
 void RunServer(uint16_t port) {
   std::string server_address = absl::StrFormat("0.0.0.0:%d", port);
   LifecycleService service;
@@ -29,6 +31,6 @@ void RunServer(uint16_t port) {
 int main(int argc, char *argv[]) {
   absl::ParseCommandLine(argc, argv);
   absl::InitializeLog();
-  RunServer(5555);
+  RunServer(absl::GetFlag(FLAGS_port));
   return 0;
 }

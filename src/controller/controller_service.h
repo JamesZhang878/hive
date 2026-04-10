@@ -9,7 +9,6 @@
 #include <unordered_map>
 
 #include "control_plane.grpc.pb.h"
-#include <grpcpp/grpcpp.h>
 
 using std::set;
 using std::unordered_map;
@@ -23,12 +22,12 @@ using hive::Lifecycle;
 using hive::RegRequest;
 using hive::RegResult;
 
-struct Node {
+struct ResourceNode {
   int id;
   int cpu;
   int gpu;
   int memory;
-  set<int> *adj_node_ids;
+  set<int> adj_node_ids;
 };
 
 class LifecycleService final : public Lifecycle::Service {
